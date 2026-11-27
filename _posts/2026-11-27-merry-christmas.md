@@ -4,7 +4,7 @@ date: 2026-12-25
 photos:
   - /images/IMG_1318.jpeg
 ---
-This is a website that I designed for you all. Whenever your wondering what I’m up to, go on this website and hopefully you see something that I’ve done. 
+This is a website that I designed for you. Whenever your wondering what I’m up to, go on this website and hopefully you see something that I’ve done. 
 
 Don’t worry, this won’t replace our calls, but I suck at talking about what I’ve been up to, so whether it’s a brilliant I got in a chess game, or a cool image of my circuits labs, or a picture of a less than satisfactory test score, it’ll go on here. Images of formal and things I do with my friends and girlfriend will as well, but so will the little stuff like gym progress and food I cooked that looked good. 
 
