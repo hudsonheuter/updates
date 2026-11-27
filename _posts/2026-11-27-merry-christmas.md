@@ -1,6 +1,6 @@
 ---
 title: Merry Christmas!
-date: 2026-11-27
+date: 2026-12-25
 photos:
   - /images/IMG_1318.jpeg
 ---
