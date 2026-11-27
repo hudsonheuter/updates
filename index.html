@@ -1,0 +1,75 @@
+---
+layout: null
+---
+{%- assign s = site.data.settings -%}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{ s.title | escape }}</title>
+<meta name="description" content="Updates and photos from Hudson at college.">
+<meta name="theme-color" content="#EEF2EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111814" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body data-move-in="{{ s.move_in }}">
+<main id="app">
+  <header class="masthead">
+    <h1>{{ s.title | escape }}</h1>
+    {%- assign photo_count = 0 -%}
+    {%- for p in site.posts -%}{%- if p.photos -%}{%- assign photo_count = photo_count | plus: p.photos.size -%}{%- endif -%}{%- endfor %}
+    <div class="meta-row">
+      {%- if site.posts.size > 0 %}
+      <span><span class="dot" aria-hidden="true"></span>Last update <strong id="last-update" data-date="{{ site.posts.first.date | date: '%Y-%m-%d' }}">{{ site.posts.first.date | date: "%B %-d" }}</strong></span>
+      {%- endif %}
+      <span><strong>{{ site.posts.size }}</strong> {% if site.posts.size == 1 %}update{% else %}updates{% endif %}</span>
+      {%- if photo_count > 0 %}
+      <span><strong>{{ photo_count }}</strong> {% if photo_count == 1 %}photo{% else %}photos{% endif %}</span>
+      {%- endif %}
+    </div>
+  </header>
+
+  <section class="feed" aria-label="Updates">
+    {%- if site.posts.size == 0 %}
+    <div class="empty"><strong>No updates yet</strong>Check back soon. New updates appear here.</div>
+    {%- endif %}
+    {%- assign months = site.posts | group_by_exp: "p", "p.date | date: '%B %Y'" -%}
+    {%- for m in months %}
+    <h2 class="month">{{ m.name }}</h2>
+    {%- for post in m.items %}
+    <article class="post" data-id="{{ post.id }}" data-date="{{ post.date | date: '%Y-%m-%d' }}">
+      <div class="post-date">
+        <span class="day">{{ post.date | date: "%A, %B %-d" }}</span>
+        <span class="count"></span>
+      </div>
+      {%- if post.title and post.title != "" %}
+      <h3>{{ post.title | escape }}</h3>
+      {%- endif %}
+      {%- assign body = post.content | strip -%}
+      {%- if body != "" %}
+      <div class="post-body">{{ post.content }}</div>
+      {%- endif %}
+      {%- if post.photos and post.photos.size > 0 -%}
+      {%- assign n = post.photos.size -%}{%- if n > 3 -%}{%- assign n = 3 -%}{%- endif %}
+      <div class="photos n{{ n }}">
+        {%- for ph in post.photos %}
+        <button class="ph" type="button" data-src="{{ ph | relative_url }}" aria-label="Open photo {{ forloop.index }} of {{ post.photos.size }}"><img src="{{ ph | relative_url }}" alt="" loading="lazy" decoding="async"></button>
+        {%- endfor %}
+      </div>
+      {%- endif %}
+    </article>
+    {%- endfor -%}
+    {%- endfor %}
+  </section>
+
+  {%- if s.footer and s.footer != "" %}
+  <footer class="foot">{{ s.footer | escape }}</footer>
+  {%- endif %}
+</main>
+<script src="{{ '/assets/site.js' | relative_url }}"></script>
+</body>
+</html>

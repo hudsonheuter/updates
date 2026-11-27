@@ -1,0 +1,18 @@
+# Site settings for GitHub Pages (Jekyll).
+# The title, footer and move-in date live in _data/settings.yml so you can edit them from Pages CMS.
+
+baseurl: "/updates"            # the repository name; change if you rename the repo
+url: "https://hudsonheuter.github.io"
+
+# Show posts dated "today" even if GitHub's clock is in a different time zone.
+future: true
+
+markdown: kramdown
+kramdown:
+  hard_wrap: true             # a single line break in your text stays a line break
+
+permalink: /:year/:month/:day/:title/
+
+exclude:
+  - SETUP.md
+  - README.md

@@ -1,0 +1,46 @@
+# Pages CMS setup: this is what you see at app.pagescms.org when you post from your phone.
+media:
+  input: images
+  output: /images
+
+content:
+  - name: posts
+    label: Updates
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      primary: title
+      fields: [title, date]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: photos
+        label: Photos
+        type: image
+        list: true
+      - name: body
+        label: Your update
+        type: text
+
+  - name: settings
+    label: Page details
+    type: file
+    path: _data/settings.yml
+    format: yaml
+    fields:
+      - name: title
+        label: Page title
+        type: string
+      - name: footer
+        label: Footer line
+        type: string
+      - name: move_in
+        label: Move-in day (adds a day count to each post)
+        type: date
